@@ -7,7 +7,7 @@
 <meta name="description" content="Design of a lightweight 12 m aluminum Pratt truss pedestrian bridge for ENGRD 2020 at Cornell.">
 <link rel="icon" type="image/png" href="../../../favicon.png">
 <link rel="apple-touch-icon" href="../../../assets/favicon/favicon-180.png">
-<link rel="stylesheet" href="../../../css/style.css">
+<link rel="stylesheet" href="../../../css/style.css?v=3">
 </head>
 <body>
 
@@ -113,7 +113,7 @@
       </p>
     </div>
 
-    <figure class="fig narrow">
+    <figure class="fig small">
       <img src="../../../assets/img/truss-bridge/candidate-configurations.png"
            alt="Pratt, Howe and Warren truss configurations with tension and compression members marked"
            onclick="openLightbox(this.src)">
@@ -154,7 +154,7 @@
     </div>
 
     <h3>Dimensioned engineering drawing</h3>
-    <figure class="fig">
+    <figure class="fig medium">
       <img src="../../../assets/img/truss-bridge/dimensioned-elevation.png"
            alt="Dimensioned elevation of the 6-panel Pratt truss with joint labels, supports and member schedule"
            onclick="openLightbox(this.src)">
@@ -177,7 +177,7 @@
         loads gives a total bearing reaction of 7.68 kN per support per truss.
       </p>
     </div>
-    <figure class="fig">
+    <figure class="fig medium">
       <img src="../../../assets/img/truss-bridge/fbd-global.png"
            alt="Global free-body diagram of one truss with panel loads and support reactions"
            onclick="openLightbox(this.src)">
@@ -209,45 +209,34 @@
       </p>
     </div>
 
-    <div class="joint-grid">
-      <div class="joint">
-        <span class="joint-name">Joint L0</span>
-        <div class="eq">ΣF<sub>y</sub>: 6.25 + F<sub>L0U1</sub> sin 45° = 0 ⇒ F<sub>L0U1</sub> = −8.84 kN (C)</div>
-        <div class="eq">ΣF<sub>x</sub>: F<sub>L0L1</sub> + F<sub>L0U1</sub> cos 45° = 0 ⇒ F<sub>L0L1</sub> = +6.25 kN (T)</div>
-      </div>
-      <div class="joint">
-        <span class="joint-name">Joint L1 (2.5 kN load acts down)</span>
-        <div class="eq">ΣF<sub>y</sub>: F<sub>L1U1</sub> − 2.5 = 0 ⇒ F<sub>L1U1</sub> = +2.50 kN (T)</div>
-        <div class="eq">ΣF<sub>x</sub>: F<sub>L1L2</sub> = F<sub>L0L1</sub> = +6.25 kN (T)</div>
-      </div>
-      <div class="joint">
-        <span class="joint-name">Joint U1</span>
-        <div class="eq">ΣF<sub>y</sub>: 8.84 sin 45° − 2.50 − F<sub>U1L2</sub> sin 45° = 0 ⇒ F<sub>U1L2</sub> = +5.30 kN (T)</div>
-        <div class="eq">ΣF<sub>x</sub>: 8.84 cos 45° + 5.30 cos 45° + F<sub>U1U2</sub> = 0 ⇒ F<sub>U1U2</sub> = −10.00 kN (C)</div>
-      </div>
-      <div class="joint">
-        <span class="joint-name">Joint L2</span>
-        <div class="eq">ΣF<sub>y</sub>: 5.30 sin 45° + F<sub>L2U2</sub> − 2.5 = 0 ⇒ F<sub>L2U2</sub> = −1.25 kN (C)</div>
-        <div class="eq">ΣF<sub>x</sub>: −6.25 − 5.30 cos 45° + F<sub>L2L3</sub> = 0 ⇒ F<sub>L2L3</sub> = +10.00 kN (T)</div>
-      </div>
-      <div class="joint">
-        <span class="joint-name">Joint U2</span>
-        <div class="eq">ΣF<sub>y</sub>: 1.25 − F<sub>U2L3</sub> sin 45° = 0 ⇒ F<sub>U2L3</sub> = +1.77 kN (T)</div>
-        <div class="eq">ΣF<sub>x</sub>: 10.00 + 1.77 cos 45° + F<sub>U2U3</sub> = 0 ⇒ F<sub>U2U3</sub> = −11.25 kN (C)</div>
-      </div>
-      <div class="joint">
-        <span class="joint-name">Joint L3 (midspan)</span>
-        <p>
-          The two diagonals give 2(1.77 sin 45°) = 2.50 kN upward, which exactly cancels the 2.5 kN
-          load, so F<sub>L3U3</sub> = 0. L3-U3 is a zero-force member under symmetric load. It stays
-          in the design to brace the top chord and keep the truss rigid.
-        </p>
-      </div>
+    <div class="table-scroll">
+      <table class="spec-table calc-table">
+        <thead><tr><th>Joint</th><th>Equilibrium equation</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr class="group-start"><td class="joint-cell">L0</td><td>ΣF<sub>y</sub>: 6.25 + F<sub>L0U1</sub> sin 45° = 0</td><td class="result">F<sub>L0U1</sub> = −8.84 kN (C)</td></tr>
+          <tr><td class="joint-cell"></td><td>ΣF<sub>x</sub>: F<sub>L0L1</sub> + F<sub>L0U1</sub> cos 45° = 0</td><td class="result">F<sub>L0L1</sub> = +6.25 kN (T)</td></tr>
+          <tr class="group-start"><td class="joint-cell">L1</td><td>ΣF<sub>y</sub>: F<sub>L1U1</sub> − 2.5 = 0</td><td class="result">F<sub>L1U1</sub> = +2.50 kN (T)</td></tr>
+          <tr><td class="joint-cell"></td><td>ΣF<sub>x</sub>: F<sub>L1L2</sub> − F<sub>L0L1</sub> = 0</td><td class="result">F<sub>L1L2</sub> = +6.25 kN (T)</td></tr>
+          <tr class="group-start"><td class="joint-cell">U1</td><td>ΣF<sub>y</sub>: 8.84 sin 45° − 2.50 − F<sub>U1L2</sub> sin 45° = 0</td><td class="result">F<sub>U1L2</sub> = +5.30 kN (T)</td></tr>
+          <tr><td class="joint-cell"></td><td>ΣF<sub>x</sub>: 8.84 cos 45° + 5.30 cos 45° + F<sub>U1U2</sub> = 0</td><td class="result">F<sub>U1U2</sub> = −10.00 kN (C)</td></tr>
+          <tr class="group-start"><td class="joint-cell">L2</td><td>ΣF<sub>y</sub>: 5.30 sin 45° + F<sub>L2U2</sub> − 2.5 = 0</td><td class="result">F<sub>L2U2</sub> = −1.25 kN (C)</td></tr>
+          <tr><td class="joint-cell"></td><td>ΣF<sub>x</sub>: −6.25 − 5.30 cos 45° + F<sub>L2L3</sub> = 0</td><td class="result">F<sub>L2L3</sub> = +10.00 kN (T)</td></tr>
+          <tr class="group-start"><td class="joint-cell">U2</td><td>ΣF<sub>y</sub>: 1.25 − F<sub>U2L3</sub> sin 45° = 0</td><td class="result">F<sub>U2L3</sub> = +1.77 kN (T)</td></tr>
+          <tr><td class="joint-cell"></td><td>ΣF<sub>x</sub>: 10.00 + 1.77 cos 45° + F<sub>U2U3</sub> = 0</td><td class="result">F<sub>U2U3</sub> = −11.25 kN (C)</td></tr>
+          <tr class="group-start"><td class="joint-cell">L3</td><td>ΣF<sub>y</sub>: 2(1.77 sin 45°) − 2.5 + F<sub>L3U3</sub> = 0</td><td class="result">F<sub>L3U3</sub> = 0 (zero-force)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <p>
+        L3-U3 is a zero-force member under symmetric load. It stays in the design to brace the top
+        chord and keep the truss rigid.
+      </p>
     </div>
 
     <p class="calc-label">Check by method of sections (cut through U2-U3, U2-L3, L2-L3; moments about L3 for the left piece)</p>
     <div class="eq">6.25(6) − 2.5(4) − 2.5(2) + F<sub>U2U3</sub>(2) = 0 &nbsp;⇒&nbsp; F<sub>U2U3</sub> = −11.25 kN, matching the method of joints</div>
-    <figure class="fig narrow">
+    <figure class="fig small">
       <img src="../../../assets/img/truss-bridge/fbd-section.png"
            alt="Method of sections free-body diagram for the left piece of the truss"
            onclick="openLightbox(this.src)">
@@ -265,17 +254,17 @@
       <table class="spec-table">
         <thead><tr><th>Member</th><th>Type</th><th>L (m)</th><th>F, live only (kN)</th><th>F, live + self-weight (kN)</th><th>T/C</th></tr></thead>
         <tbody>
-          <tr><td>L0-L1, L5-L6</td><td>Bottom chord</td><td>2.000</td><td>6.25</td><td>6.40</td><td>T</td></tr>
-          <tr><td>L1-L2, L4-L5</td><td>Bottom chord</td><td>2.000</td><td>6.25</td><td>6.40</td><td>T</td></tr>
-          <tr><td>L2-L3, L3-L4</td><td>Bottom chord</td><td>2.000</td><td>10.00</td><td>10.24</td><td>T</td></tr>
-          <tr><td>U1-U2, U4-U5</td><td>Top chord</td><td>2.000</td><td>10.00</td><td>10.24</td><td>C</td></tr>
-          <tr><td>U2-U3, U3-U4</td><td>Top chord</td><td>2.000</td><td>11.25</td><td>11.52</td><td>C</td></tr>
-          <tr><td>L0-U1, L6-U5</td><td>End post</td><td>2.828</td><td>8.84</td><td>9.05</td><td>C</td></tr>
-          <tr><td>L1-U1, L5-U5</td><td>Vertical</td><td>2.000</td><td>2.50</td><td>2.52</td><td>T</td></tr>
-          <tr><td>L2-U2, L4-U4</td><td>Vertical</td><td>2.000</td><td>1.25</td><td>1.32</td><td>C</td></tr>
-          <tr><td>L3-U3</td><td>Vertical</td><td>2.000</td><td>0</td><td>0.03</td><td>C</td></tr>
-          <tr><td>U1-L2, L4-U5</td><td>Diagonal</td><td>2.828</td><td>5.30</td><td>5.43</td><td>T</td></tr>
-          <tr><td>U2-L3, L3-U4</td><td>Diagonal</td><td>2.828</td><td>1.77</td><td>1.81</td><td>T</td></tr>
+          <tr><td>L0-L1, L5-L6</td><td>Bottom chord</td><td class="num">2.000</td><td class="num">6.25</td><td class="num">6.40</td><td class="mid">T</td></tr>
+          <tr><td>L1-L2, L4-L5</td><td>Bottom chord</td><td class="num">2.000</td><td class="num">6.25</td><td class="num">6.40</td><td class="mid">T</td></tr>
+          <tr><td>L2-L3, L3-L4</td><td>Bottom chord</td><td class="num">2.000</td><td class="num">10.00</td><td class="num">10.24</td><td class="mid">T</td></tr>
+          <tr><td>U1-U2, U4-U5</td><td>Top chord</td><td class="num">2.000</td><td class="num">10.00</td><td class="num">10.24</td><td class="mid">C</td></tr>
+          <tr><td>U2-U3, U3-U4</td><td>Top chord</td><td class="num">2.000</td><td class="num">11.25</td><td class="num">11.52</td><td class="mid">C</td></tr>
+          <tr><td>L0-U1, L6-U5</td><td>End post</td><td class="num">2.828</td><td class="num">8.84</td><td class="num">9.05</td><td class="mid">C</td></tr>
+          <tr><td>L1-U1, L5-U5</td><td>Vertical</td><td class="num">2.000</td><td class="num">2.50</td><td class="num">2.52</td><td class="mid">T</td></tr>
+          <tr><td>L2-U2, L4-U4</td><td>Vertical</td><td class="num">2.000</td><td class="num">1.25</td><td class="num">1.32</td><td class="mid">C</td></tr>
+          <tr><td>L3-U3</td><td>Vertical</td><td class="num">2.000</td><td class="num">0</td><td class="num">0.03</td><td class="mid">C</td></tr>
+          <tr><td>U1-L2, L4-U5</td><td>Diagonal</td><td class="num">2.828</td><td class="num">5.30</td><td class="num">5.43</td><td class="mid">T</td></tr>
+          <tr><td>U2-L3, L3-U4</td><td>Diagonal</td><td class="num">2.828</td><td class="num">1.77</td><td class="num">1.81</td><td class="mid">T</td></tr>
         </tbody>
       </table>
     </div>
@@ -320,11 +309,11 @@
       <table class="spec-table">
         <thead><tr><th>Group</th><th>Section (mm)</th><th>A (mm²)</th><th>I (mm⁴)</th><th>r (mm)</th><th>L/r</th><th>Max force (kN)</th><th>Stress (MPa)</th></tr></thead>
         <tbody>
-          <tr><td>Top chord</td><td>50×50×2.5</td><td>475</td><td>179,115</td><td>19.4</td><td>103</td><td>−11.52</td><td>−24.2</td></tr>
-          <tr><td>End posts</td><td>60×60×2.5</td><td>575</td><td>317,448</td><td>23.5</td><td>120</td><td>−9.05</td><td>−15.7</td></tr>
-          <tr><td>Verticals</td><td>30×30×2.5</td><td>275</td><td>34,948</td><td>11.3</td><td>177</td><td>−1.32 / +2.52</td><td>−4.8 / +9.1</td></tr>
-          <tr><td>Bottom chord</td><td>25×25×1.6</td><td>149.8</td><td>13,731</td><td>9.6</td><td>209</td><td>+10.24</td><td>+68.4</td></tr>
-          <tr><td>Diagonals</td><td>25×25×1.6</td><td>149.8</td><td>13,731</td><td>9.6</td><td>295</td><td>+5.43</td><td>+36.2</td></tr>
+          <tr><td>Top chord</td><td>50×50×2.5</td><td class="num">475</td><td class="num">179,115</td><td class="num">19.4</td><td class="num">103</td><td class="num">−11.52</td><td class="num">−24.2</td></tr>
+          <tr><td>End posts</td><td>60×60×2.5</td><td class="num">575</td><td class="num">317,448</td><td class="num">23.5</td><td class="num">120</td><td class="num">−9.05</td><td class="num">−15.7</td></tr>
+          <tr><td>Verticals</td><td>30×30×2.5</td><td class="num">275</td><td class="num">34,948</td><td class="num">11.3</td><td class="num">177</td><td class="num">−1.32 / +2.52</td><td class="num">−4.8 / +9.1</td></tr>
+          <tr><td>Bottom chord</td><td>25×25×1.6</td><td class="num">149.8</td><td class="num">13,731</td><td class="num">9.6</td><td class="num">209</td><td class="num">+10.24</td><td class="num">+68.4</td></tr>
+          <tr><td>Diagonals</td><td>25×25×1.6</td><td class="num">149.8</td><td class="num">13,731</td><td class="num">9.6</td><td class="num">295</td><td class="num">+5.43</td><td class="num">+36.2</td></tr>
         </tbody>
       </table>
     </div>
@@ -372,16 +361,16 @@
       <table class="spec-table">
         <thead><tr><th>Member</th><th>F (kN)</th><th>Governing mode</th><th>Capacity (kN)</th><th>FoS</th><th>≥ 2.0?</th></tr></thead>
         <tbody>
-          <tr class="governs"><td>U2-U3, U3-U4</td><td>−11.52</td><td>Buckling</td><td>30.49</td><td>2.65</td><td>Yes</td></tr>
-          <tr><td>U1-U2, U4-U5</td><td>−10.24</td><td>Buckling</td><td>30.49</td><td>2.98</td><td>Yes</td></tr>
-          <tr><td>L0-U1, L6-U5</td><td>−9.05</td><td>Buckling</td><td>27.02</td><td>2.99</td><td>Yes</td></tr>
-          <tr><td>L2-L3, L3-L4</td><td>+10.24</td><td>Yield</td><td>41.33</td><td>4.04</td><td>Yes</td></tr>
-          <tr><td>L2-U2, L4-U4</td><td>−1.32</td><td>Buckling</td><td>5.95</td><td>4.52</td><td>Yes</td></tr>
-          <tr><td>L0-L1, L1-L2, L4-L5, L5-L6</td><td>+6.40</td><td>Yield</td><td>41.33</td><td>6.46</td><td>Yes</td></tr>
-          <tr><td>U1-L2, L4-U5</td><td>+5.43</td><td>Yield</td><td>41.33</td><td>7.62</td><td>Yes</td></tr>
-          <tr><td>U2-L3, L3-U4</td><td>+1.81</td><td>Yield</td><td>41.33</td><td>22.8</td><td>Yes</td></tr>
-          <tr><td>L1-U1, L5-U5</td><td>+2.52</td><td>Yield</td><td>75.90</td><td>30.2</td><td>Yes</td></tr>
-          <tr><td>L3-U3</td><td>−0.03</td><td>(zero-force)</td><td>5.95</td><td>very large</td><td>Yes</td></tr>
+          <tr class="governs"><td>U2-U3, U3-U4</td><td class="num">−11.52</td><td>Buckling</td><td class="num">30.49</td><td class="num">2.65</td><td class="mid">Yes</td></tr>
+          <tr><td>U1-U2, U4-U5</td><td class="num">−10.24</td><td>Buckling</td><td class="num">30.49</td><td class="num">2.98</td><td class="mid">Yes</td></tr>
+          <tr><td>L0-U1, L6-U5</td><td class="num">−9.05</td><td>Buckling</td><td class="num">27.02</td><td class="num">2.99</td><td class="mid">Yes</td></tr>
+          <tr><td>L2-L3, L3-L4</td><td class="num">+10.24</td><td>Yield</td><td class="num">41.33</td><td class="num">4.04</td><td class="mid">Yes</td></tr>
+          <tr><td>L2-U2, L4-U4</td><td class="num">−1.32</td><td>Buckling</td><td class="num">5.95</td><td class="num">4.52</td><td class="mid">Yes</td></tr>
+          <tr><td>L0-L1, L1-L2, L4-L5, L5-L6</td><td class="num">+6.40</td><td>Yield</td><td class="num">41.33</td><td class="num">6.46</td><td class="mid">Yes</td></tr>
+          <tr><td>U1-L2, L4-U5</td><td class="num">+5.43</td><td>Yield</td><td class="num">41.33</td><td class="num">7.62</td><td class="mid">Yes</td></tr>
+          <tr><td>U2-L3, L3-U4</td><td class="num">+1.81</td><td>Yield</td><td class="num">41.33</td><td class="num">22.8</td><td class="mid">Yes</td></tr>
+          <tr><td>L1-U1, L5-U5</td><td class="num">+2.52</td><td>Yield</td><td class="num">75.90</td><td class="num">30.2</td><td class="mid">Yes</td></tr>
+          <tr><td>L3-U3</td><td class="num">−0.03</td><td>(zero-force)</td><td class="num">5.95</td><td>very large</td><td class="mid">Yes</td></tr>
         </tbody>
       </table>
     </div>
@@ -400,7 +389,7 @@
       <li>Sum the term F·f·L/(AE) over all members.</li>
     </ol>
     <div class="eq">1 · Δ<sub>L3</sub> = Σ<sub>i=1…21</sub> F<sub>i</sub> f<sub>i</sub> L<sub>i</sub> / (A<sub>i</sub> E)</div>
-    <figure class="fig">
+    <figure class="fig medium">
       <img src="../../../assets/img/truss-bridge/unit-load-system.png"
            alt="Virtual unit-load system with a 1 kN load at L3 and the resulting member forces"
            onclick="openLightbox(this.src)">
@@ -413,26 +402,26 @@
       <table class="spec-table">
         <thead><tr><th>Member</th><th>F (kN)</th><th>f (kN/kN)</th><th>L (m)</th><th>A (mm²)</th><th>F·f·L/AE (mm)</th></tr></thead>
         <tbody>
-          <tr><td>L0-L1</td><td>+6.40</td><td>+0.500</td><td>2.000</td><td>149.8</td><td>0.619</td></tr>
-          <tr><td>L1-L2</td><td>+6.40</td><td>+0.500</td><td>2.000</td><td>149.8</td><td>0.619</td></tr>
-          <tr><td>L2-L3</td><td>+10.24</td><td>+1.000</td><td>2.000</td><td>149.8</td><td>1.982</td></tr>
-          <tr><td>L3-L4</td><td>+10.24</td><td>+1.000</td><td>2.000</td><td>149.8</td><td>1.982</td></tr>
-          <tr><td>L4-L5</td><td>+6.40</td><td>+0.500</td><td>2.000</td><td>149.8</td><td>0.619</td></tr>
-          <tr><td>L5-L6</td><td>+6.40</td><td>+0.500</td><td>2.000</td><td>149.8</td><td>0.619</td></tr>
-          <tr><td>U1-U2</td><td>−10.24</td><td>−1.000</td><td>2.000</td><td>475</td><td>0.625</td></tr>
-          <tr><td>U2-U3</td><td>−11.52</td><td>−1.500</td><td>2.000</td><td>475</td><td>1.054</td></tr>
-          <tr><td>U3-U4</td><td>−11.52</td><td>−1.500</td><td>2.000</td><td>475</td><td>1.054</td></tr>
-          <tr><td>U4-U5</td><td>−10.24</td><td>−1.000</td><td>2.000</td><td>475</td><td>0.625</td></tr>
-          <tr><td>L0-U1</td><td>−9.05</td><td>−0.707</td><td>2.828</td><td>575</td><td>0.456</td></tr>
-          <tr><td>L6-U5</td><td>−9.05</td><td>−0.707</td><td>2.828</td><td>575</td><td>0.456</td></tr>
-          <tr><td>L2-U2</td><td>−1.32</td><td>−0.500</td><td>2.000</td><td>275</td><td>0.069</td></tr>
-          <tr><td>L4-U4</td><td>−1.32</td><td>−0.500</td><td>2.000</td><td>275</td><td>0.069</td></tr>
-          <tr><td>U1-L2</td><td>+5.43</td><td>+0.707</td><td>2.828</td><td>149.8</td><td>1.051</td></tr>
-          <tr><td>U2-L3</td><td>+1.81</td><td>+0.707</td><td>2.828</td><td>149.8</td><td>0.350</td></tr>
-          <tr><td>L3-U4</td><td>+1.81</td><td>+0.707</td><td>2.828</td><td>149.8</td><td>0.350</td></tr>
-          <tr><td>L4-U5</td><td>+5.43</td><td>+0.707</td><td>2.828</td><td>149.8</td><td>1.051</td></tr>
-          <tr><td>L1-U1, L5-U5, L3-U3</td><td></td><td>0</td><td></td><td></td><td>0</td></tr>
-          <tr class="total"><td>Total</td><td></td><td></td><td></td><td></td><td>13.65 mm</td></tr>
+          <tr><td>L0-L1</td><td class="num">+6.40</td><td class="num">+0.500</td><td class="num">2.000</td><td class="num">149.8</td><td class="num">0.619</td></tr>
+          <tr><td>L1-L2</td><td class="num">+6.40</td><td class="num">+0.500</td><td class="num">2.000</td><td class="num">149.8</td><td class="num">0.619</td></tr>
+          <tr><td>L2-L3</td><td class="num">+10.24</td><td class="num">+1.000</td><td class="num">2.000</td><td class="num">149.8</td><td class="num">1.982</td></tr>
+          <tr><td>L3-L4</td><td class="num">+10.24</td><td class="num">+1.000</td><td class="num">2.000</td><td class="num">149.8</td><td class="num">1.982</td></tr>
+          <tr><td>L4-L5</td><td class="num">+6.40</td><td class="num">+0.500</td><td class="num">2.000</td><td class="num">149.8</td><td class="num">0.619</td></tr>
+          <tr><td>L5-L6</td><td class="num">+6.40</td><td class="num">+0.500</td><td class="num">2.000</td><td class="num">149.8</td><td class="num">0.619</td></tr>
+          <tr><td>U1-U2</td><td class="num">−10.24</td><td class="num">−1.000</td><td class="num">2.000</td><td class="num">475</td><td class="num">0.625</td></tr>
+          <tr><td>U2-U3</td><td class="num">−11.52</td><td class="num">−1.500</td><td class="num">2.000</td><td class="num">475</td><td class="num">1.054</td></tr>
+          <tr><td>U3-U4</td><td class="num">−11.52</td><td class="num">−1.500</td><td class="num">2.000</td><td class="num">475</td><td class="num">1.054</td></tr>
+          <tr><td>U4-U5</td><td class="num">−10.24</td><td class="num">−1.000</td><td class="num">2.000</td><td class="num">475</td><td class="num">0.625</td></tr>
+          <tr><td>L0-U1</td><td class="num">−9.05</td><td class="num">−0.707</td><td class="num">2.828</td><td class="num">575</td><td class="num">0.456</td></tr>
+          <tr><td>L6-U5</td><td class="num">−9.05</td><td class="num">−0.707</td><td class="num">2.828</td><td class="num">575</td><td class="num">0.456</td></tr>
+          <tr><td>L2-U2</td><td class="num">−1.32</td><td class="num">−0.500</td><td class="num">2.000</td><td class="num">275</td><td class="num">0.069</td></tr>
+          <tr><td>L4-U4</td><td class="num">−1.32</td><td class="num">−0.500</td><td class="num">2.000</td><td class="num">275</td><td class="num">0.069</td></tr>
+          <tr><td>U1-L2</td><td class="num">+5.43</td><td class="num">+0.707</td><td class="num">2.828</td><td class="num">149.8</td><td class="num">1.051</td></tr>
+          <tr><td>U2-L3</td><td class="num">+1.81</td><td class="num">+0.707</td><td class="num">2.828</td><td class="num">149.8</td><td class="num">0.350</td></tr>
+          <tr><td>L3-U4</td><td class="num">+1.81</td><td class="num">+0.707</td><td class="num">2.828</td><td class="num">149.8</td><td class="num">0.350</td></tr>
+          <tr><td>L4-U5</td><td class="num">+5.43</td><td class="num">+0.707</td><td class="num">2.828</td><td class="num">149.8</td><td class="num">1.051</td></tr>
+          <tr><td>L1-U1, L5-U5, L3-U3</td><td></td><td class="num">0</td><td></td><td></td><td class="num">0</td></tr>
+          <tr class="total"><td>Total</td><td></td><td></td><td></td><td></td><td class="num">13.65 mm</td></tr>
         </tbody>
       </table>
     </div>
@@ -466,13 +455,13 @@
       <table class="spec-table">
         <thead><tr><th>Group</th><th>Section (mm)</th><th>Count</th><th>Length each (m)</th><th>Area (mm²)</th><th>Mass (kg)</th></tr></thead>
         <tbody>
-          <tr><td>Top chord</td><td>50×50×2.5</td><td>4</td><td>2.000</td><td>475</td><td>10.26</td></tr>
-          <tr><td>End posts</td><td>60×60×2.5</td><td>2</td><td>2.828</td><td>575</td><td>8.78</td></tr>
-          <tr><td>Verticals</td><td>30×30×2.5</td><td>5</td><td>2.000</td><td>275</td><td>7.43</td></tr>
-          <tr><td>Bottom chord</td><td>25×25×1.6</td><td>6</td><td>2.000</td><td>149.8</td><td>4.85</td></tr>
-          <tr><td>Diagonals</td><td>25×25×1.6</td><td>4</td><td>2.828</td><td>149.8</td><td>4.58</td></tr>
-          <tr class="total"><td>One truss</td><td></td><td>21</td><td></td><td></td><td>35.90</td></tr>
-          <tr class="total"><td>Both trusses</td><td></td><td></td><td></td><td></td><td>71.79</td></tr>
+          <tr><td>Top chord</td><td>50×50×2.5</td><td class="num">4</td><td class="num">2.000</td><td class="num">475</td><td class="num">10.26</td></tr>
+          <tr><td>End posts</td><td>60×60×2.5</td><td class="num">2</td><td class="num">2.828</td><td class="num">575</td><td class="num">8.78</td></tr>
+          <tr><td>Verticals</td><td>30×30×2.5</td><td class="num">5</td><td class="num">2.000</td><td class="num">275</td><td class="num">7.43</td></tr>
+          <tr><td>Bottom chord</td><td>25×25×1.6</td><td class="num">6</td><td class="num">2.000</td><td class="num">149.8</td><td class="num">4.85</td></tr>
+          <tr><td>Diagonals</td><td>25×25×1.6</td><td class="num">4</td><td class="num">2.828</td><td class="num">149.8</td><td class="num">4.58</td></tr>
+          <tr class="total"><td>One truss</td><td></td><td class="num">21</td><td></td><td></td><td class="num">35.90</td></tr>
+          <tr class="total"><td>Both trusses</td><td></td><td></td><td></td><td></td><td class="num">71.79</td></tr>
         </tbody>
       </table>
     </div>
@@ -492,7 +481,7 @@
         compression, one section per member group) and then checked for mass and deflection.
       </p>
     </div>
-    <figure class="fig">
+    <figure class="fig medium">
       <img src="../../../assets/img/truss-bridge/design-iterations.png"
            alt="Bar chart of total mass and midspan deflection for 11 truss design options"
            onclick="openLightbox(this.src)">
@@ -515,7 +504,7 @@
     </div>
 
     <h3>Final design drawing and engineering recommendations</h3>
-    <figure class="fig">
+    <figure class="fig medium">
       <img src="../../../assets/img/truss-bridge/final-design.png"
            alt="Final Pratt truss design showing member forces, sections and dimensions"
            onclick="openLightbox(this.src)">

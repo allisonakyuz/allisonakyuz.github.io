@@ -431,14 +431,14 @@ a:focus-visible, button:focus-visible{
 
 /* ---------------------------------------------------------------
    TECHNICAL PROJECT PAGES (truss bridge): reading column,
-   calculation blocks, spec tables, joint cards, figures
+   calculation lines, spec tables, figures
    --------------------------------------------------------------- */
 .prose{ max-width: 78ch; margin-top: 16px; }
 .prose p{ margin: 0 0 1em; }
 
 section h3{
   font-size: 1.2rem;
-  margin: 36px 0 12px;
+  margin: 40px 0 12px;
   padding-bottom: 6px;
   border-bottom: 1px solid var(--line);
 }
@@ -453,76 +453,67 @@ section h3{
   margin: 22px 0 6px;
 }
 
-/* a display equation, set like a boxed line on a calc sheet */
+/* one display equation, boxed like a line on a calc sheet */
 .eq{
+  max-width: 78ch;
   background: var(--paper-card);
+  border: 1px solid var(--line);
   border-left: 3px solid var(--copper);
   padding: 10px 16px;
   margin: 8px 0 12px;
-  font-size: 1.02rem;
-  overflow-x: auto;
-  white-space: nowrap;
+  font-size: 1rem;
+  line-height: 1.7;
+  font-variant-numeric: tabular-nums;
 }
-.eq sub, .eq sup, .spec-table sub, .spec-table sup{ font-size: .72em; }
+.eq sub, .eq sup, .spec-table sub, .spec-table sup{ font-size: .72em; line-height: 0; }
 
-/* tables styled like a drawing's parts list */
-.table-scroll{ overflow-x: auto; margin: 16px 0 18px; }
+/* tables: full grid like a drawing's parts list */
+.table-scroll{ overflow-x: auto; margin: 16px 0 20px; max-width: 900px; }
 .spec-table{
   border-collapse: collapse;
   width: 100%;
   background: var(--paper-card);
   border: 2px solid var(--ink);
   font-size: .92rem;
+  font-variant-numeric: tabular-nums;
+}
+.spec-table th, .spec-table td{
+  border: 1px solid var(--line);
+  padding: 7px 12px;
+  vertical-align: top;
 }
 .spec-table th{
   font-style: italic;
   font-weight: normal;
   text-align: left;
   color: var(--ink-soft);
+  background: var(--line-faint);
   border-bottom: 2px solid var(--ink);
-  padding: 8px 12px;
 }
-.spec-table td{
-  padding: 7px 12px;
-  border-top: 1px solid var(--line);
-  border-right: 1px solid var(--line-faint);
-  white-space: nowrap;
-}
-.spec-table td:last-child{ border-right: none; }
+.spec-table td.num{ text-align: right; white-space: nowrap; }
+.spec-table td.mid{ text-align: center; }
+.spec-table tbody tr:nth-child(even) td{ background: #F7F8F9; }
 .spec-table tr.governs td{ color: var(--copper); font-weight: bold; }
-.spec-table tr.total td{ border-top: 2px solid var(--ink); font-weight: bold; }
+.spec-table tr.total td{ border-top: 2px solid var(--ink); font-weight: bold; background: var(--paper-card); }
 
-/* method-of-joints cards */
-.joint-grid{
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
-  gap: 18px;
-  margin: 18px 0;
-}
-@media (max-width: 560px){ .joint-grid{ grid-template-columns: 1fr; } }
-.joint{
-  border: 1px solid var(--ink);
-  background: var(--paper-card);
-  padding: 12px 16px 6px;
-  min-width: 0;
-}
-.joint .joint-name{
-  display: block;
-  font-style: italic;
-  color: var(--copper);
-  margin-bottom: 4px;
-}
-.joint .eq{ background: transparent; padding: 6px 0 6px 12px; font-size: .95rem; }
-.joint p{ margin: 4px 0 10px; font-size: .95rem; }
+/* method of joints table */
+.calc-table td{ white-space: nowrap; }
+.calc-table td.joint-cell{ font-style: italic; color: var(--copper); width: 4em; }
+.calc-table td.result{ font-weight: bold; }
+.calc-table tr.group-start td{ border-top: 2px solid var(--line); }
+.calc-table tbody tr:nth-child(even) td{ background: var(--paper-card); }
 
-/* drawings and diagrams: white sheet with a hairline frame */
+/* figures: white sheet, hairline frame, centered and capped so
+   drawings sit at a readable size instead of filling the page */
 .fig{
-  margin: 22px 0 26px;
+  margin: 24px auto 28px;
   border: 1px solid var(--ink);
   background: var(--paper-card);
+  max-width: 900px;
 }
+.fig.medium{ max-width: 780px; }
+.fig.small{ max-width: 560px; }
 .fig img{ display: block; width: 100%; height: auto; cursor: zoom-in; }
-.fig.narrow{ max-width: 760px; }
 .fig figcaption{
   font-size: .82rem;
   font-style: italic;
@@ -531,8 +522,8 @@ section h3{
   border-top: 1px solid var(--line);
 }
 
-.references{ padding-left: 1.6em; margin-top: 16px; font-size: .88rem; color: var(--ink-soft); }
+.references{ padding-left: 1.6em; margin-top: 16px; font-size: .88rem; color: var(--ink-soft); max-width: 900px; }
 .references li{ margin-bottom: .55em; padding-left: .3em; }
 .references a{ word-break: break-all; }
 
-section .title-block{ margin: 22px 0 8px; }
+section .title-block{ margin: 22px 0 8px; max-width: 900px; }
