@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedestrian Truss Bridge | Allison Akyuz's BME Portfolio</title>
+<meta name="description" content="Design of a lightweight 12 m aluminum Pratt truss pedestrian bridge for ENGRD 2020 at Cornell.">
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="apple-touch-icon" href="../../../assets/favicon/favicon-180.png">
+<link rel="stylesheet" href="../../../css/style.css">
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-row">
+    <div class="brand">Allison Akyuz Portfolio <small>Biomedical Engineering, Cornell</small></div>
+    <nav class="links">
+      <a href="../../../index.html">Home</a>
+      <a href="../../../projects.html" class="active">Projects</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="project-header">
+    <span class="eyebrow">Project 03 · ENGRD 2020, Fall 2026</span>
+    <h1>Lightweight Pedestrian Truss Bridge</h1>
+    <div class="meta-row">
+      <span>Course: ENGRD 2020</span>
+      <span>Methods: Method of joints, unit-load method</span>
+      <span>Tools: Hand calculations, Python</span>
+      <span>Status: Complete</span>
+    </div>
+  </div>
+
+  <!-- ============ SUMMARY ============ -->
+  <section>
+    <strong>Executive Summary and Design Objectives</strong>
+    <div class="prose">
+      <p>
+        The Ithaca community plans to build a lightweight pedestrian bridge across a narrow gorge.
+        The final design uses two identical 6-panel Pratt trusses, 12 m long and 2.0 m tall, built
+        from 6061-T6 aluminum square tube. Each truss weighs 35.9 kg (71.8 kg for both), deflects
+        13.7 mm at midspan (limit 25 mm), and has a minimum factor of safety of 2.65 (required 2.0).
+      </p>
+    </div>
+
+    <div class="title-block">
+      <div class="cell"><span class="label">Total truss mass</span><span class="value">71.8 kg (two trusses)</span></div>
+      <div class="cell"><span class="label">Minimum factor of safety</span><span class="value">2.65 (required 2.0)</span></div>
+      <div class="cell"><span class="label">Midspan deflection</span><span class="value">13.7 mm (limit 25 mm)</span></div>
+      <div class="cell"><span class="label">Truss height</span><span class="value">2.0 m (allowed 2.0 to 3.0 m)</span></div>
+    </div>
+
+    <h3>Design objectives</h3>
+    <ul class="spec-list">
+      <li>Span 12 m, truss height 2.0 to 3.0 m, deck width 2.0 m.</li>
+      <li>30 kN total uniformly distributed pedestrian load, shared equally by two longitudinal trusses (15 kN each).</li>
+      <li>Factor of safety of at least 2.0 on every member, with self-weight included in the final check.</li>
+      <li>Midspan vertical deflection of 25 mm or less, checked with the unit-load (virtual work) method.</li>
+      <li>Planar, rigid, pin-jointed truss with straight members, symmetric about midspan, on a pin and a roller.</li>
+      <li>Primary goal: minimize total structural mass.</li>
+    </ul>
+
+    <h3>Context and framing</h3>
+    <div class="prose">
+      <p>
+        For this design goal, a truss works best because each member is a two-force member that
+        carries only axial tension or compression, so we assume the members carry no bending [1].
+        A truss also costs far less than a solid beam of equal strength, and in real-world designs,
+        pedestrian bridges follow the AASHTO LRFD Guide Specifications, which call for a uniform
+        pedestrian load of 90 psf (about 4.3 kPa) [2, 3]. With this project's specifications in mind
+        (30 kN over a 2 m by 12 m deck), the load works out to 1.25 kPa, which is a course-level case
+        [3]. Lastly, aluminum works best as the chosen material not only for its low maintenance,
+        but also for its high strength-to-weight ratio, and it forms a protective oxide layer that
+        guards against atmospheric corrosion [4].
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 1. CONFIGURATION ============ -->
+  <section>
+    <span class="section-num">01</span><strong>Proposing a Suitable Truss Configuration</strong>
+    <div class="prose">
+      <p>
+        A 6-panel Pratt truss (2.0 m panels, 2.0 m height) was selected because it puts the long
+        diagonals in tension and keeps compression in short members, where buckling is less of a
+        problem.
+      </p>
+    </div>
+
+    <h3>Initial sketches and proposed truss geometry</h3>
+    <div class="prose">
+      <p>
+        For geometric inspiration, we can look to designs by Pratt, Howe, and Warren. First, Caleb
+        and Thomas Pratt (1844) slope the diagonals down toward midspan, allowing the shorter
+        vertical members to carry compression while the diagonals carry tension. This design uses
+        less material and stayed popular through the shift from wood to iron to steel [2, 5].
+        Comparatively, Howe uses the same layout with flipped diagonals, so the tension and
+        compression behavior is reversed between the verticals and diagonals, and Warren uses fewer
+        members, with diagonals that alternate between compression and tension [1, 6].
+      </p>
+      <p>
+        Long members are cheaper when carrying tension because buckling capacity is proportional to
+        the inverse square of member length (Euler: P<sub>cr</sub> = π<sup>2</sup>EI/L<sup>2</sup>) [7].
+        Pratt's design is ideal in this case, being the only option that puts its longest web
+        members in tension. As for height, a deeper truss needs less chord material but more web
+        material [2]. Because various heights are checked in Part 04, we know the 2.0 m minimum
+        comes out lightest because of its 45° diagonals and short verticals. Lastly, comparing 4, 6,
+        and 8 panels shows that six 2.0 m panels give a floor beam every 2 m, which keeps the deck
+        span short.
+      </p>
+    </div>
+
+    <figure class="fig narrow">
+      <img src="../../../assets/img/truss-bridge/candidate-configurations.png"
+           alt="Pratt, Howe and Warren truss configurations with tension and compression members marked"
+           onclick="openLightbox(this.src)">
+      <figcaption>Candidate configurations under gravity load. Dark navy members are in tension, light steel-blue members in compression.</figcaption>
+    </figure>
+
+    <h3>Proposed geometry (one truss)</h3>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <thead><tr><th>Item</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Joints (j)</td><td>12: bottom L0 to L6, top U1 to U5</td></tr>
+          <tr><td>Members (m)</td><td>21: 6 bottom chord, 4 top chord, 2 end posts, 5 verticals, 4 diagonals</td></tr>
+          <tr><td>Support reactions (r)</td><td>3: pin at L0 (2), roller at L6 (1)</td></tr>
+          <tr><td>Panel length</td><td>2.000 m (6 panels = 12.000 m)</td></tr>
+          <tr><td>Height</td><td>2.000 m</td></tr>
+          <tr><td>Diagonal and end post length</td><td>√(2<sup>2</sup> + 2<sup>2</sup>) = 2.828 m at 45°</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="calc-label">Rigidity and determinacy check for a planar truss</p>
+    <div class="eq">m + r = 21 + 3 = 24 = 2j = 2(12)</div>
+    <div class="prose">
+      <p>
+        The truss is statically determinate and rigid (it is built entirely from triangles), so
+        member forces follow from equilibrium alone.
+      </p>
+      <p>
+        <em>Load path.</em> Pedestrians stand on a deck that sits on transverse floor beams at each
+        bottom-chord joint. The floor beams carry the load to the two trusses equally, 15 kN each.
+        On one truss, the panel-point loads are:
+      </p>
+    </div>
+    <div class="eq">P<sub>interior</sub> = (15 kN / 12 m) × 2 m = 2.5 kN at L1 to L5, &nbsp;&nbsp;&nbsp; P<sub>end</sub> = 1.25 kN at L0 and L6</div>
+    <div class="prose">
+      <p>The two 1.25 kN end loads go straight into the supports and create no member forces.</p>
+    </div>
+
+    <h3>Dimensioned engineering drawing</h3>
+    <figure class="fig">
+      <img src="../../../assets/img/truss-bridge/dimensioned-elevation.png"
+           alt="Dimensioned elevation of the 6-panel Pratt truss with joint labels, supports and member schedule"
+           onclick="openLightbox(this.src)">
+      <figcaption>Elevation of one truss (both are identical). All dimensions in mm.</figcaption>
+    </figure>
+
+    <h3>Free-body diagrams</h3>
+    <div class="prose">
+      <p>
+        <em>Global FBD (one truss).</em> Applied loads are 5 × 2.5 kN = 12.5 kN at the interior
+        joints, plus self-weight. From the sizing in Part 02, the self-weight of one truss is
+        W = 352 N, lumped half to each end of every member.
+      </p>
+    </div>
+    <div class="eq">ΣM<sub>L0</sub> = 0: &nbsp; 12 L6<sub>y</sub> = 2.5(2 + 4 + 6 + 8 + 10) &nbsp;⇒&nbsp; L6<sub>y</sub> = 6.25 kN</div>
+    <div class="eq">ΣF<sub>y</sub> = 0: &nbsp; L0<sub>y</sub> = 12.5 − 6.25 = 6.25 kN, &nbsp;&nbsp;&nbsp; ΣF<sub>x</sub> = 0: &nbsp; L0<sub>x</sub> = 0</div>
+    <div class="prose">
+      <p>
+        With self-weight included, each reaction rises by W/2 = 0.176 kN. Adding the 1.25 kN end
+        loads gives a total bearing reaction of 7.68 kN per support per truss.
+      </p>
+    </div>
+    <figure class="fig">
+      <img src="../../../assets/img/truss-bridge/fbd-global.png"
+           alt="Global free-body diagram of one truss with panel loads and support reactions"
+           onclick="openLightbox(this.src)">
+    </figure>
+    <figure class="fig">
+      <img src="../../../assets/img/truss-bridge/fbd-joints.png"
+           alt="Joint free-body diagrams for joints L0, L1, U1, L2 and U2"
+           onclick="openLightbox(this.src)">
+      <figcaption>Joint free-body diagrams, solved in Part 02.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ 2. MATERIAL + SECTIONS ============ -->
+  <section>
+    <span class="section-num">02</span><strong>Selecting Material, Cross-Section Geometry and Member Dimensions</strong>
+    <div class="prose">
+      <p>
+        Every member is 6061-T6 square hollow section (SHS), sized from its axial force. Tension
+        members are sized for yield, and compression members for the lower of yield and Euler
+        buckling.
+      </p>
+    </div>
+
+    <h3>Complete member-force analysis</h3>
+    <div class="prose">
+      <p>
+        The method of joints below uses the 2.5 kN panel loads (reactions 6.25 kN). The sign
+        convention is + for tension and − for compression, and sin 45° = cos 45° = 0.7071.
+      </p>
+    </div>
+
+    <div class="joint-grid">
+      <div class="joint">
+        <span class="joint-name">Joint L0</span>
+        <div class="eq">ΣF<sub>y</sub>: 6.25 + F<sub>L0U1</sub> sin 45° = 0 ⇒ F<sub>L0U1</sub> = −8.84 kN (C)</div>
+        <div class="eq">ΣF<sub>x</sub>: F<sub>L0L1</sub> + F<sub>L0U1</sub> cos 45° = 0 ⇒ F<sub>L0L1</sub> = +6.25 kN (T)</div>
+      </div>
+      <div class="joint">
+        <span class="joint-name">Joint L1 (2.5 kN load acts down)</span>
+        <div class="eq">ΣF<sub>y</sub>: F<sub>L1U1</sub> − 2.5 = 0 ⇒ F<sub>L1U1</sub> = +2.50 kN (T)</div>
+        <div class="eq">ΣF<sub>x</sub>: F<sub>L1L2</sub> = F<sub>L0L1</sub> = +6.25 kN (T)</div>
+      </div>
+      <div class="joint">
+        <span class="joint-name">Joint U1</span>
+        <div class="eq">ΣF<sub>y</sub>: 8.84 sin 45° − 2.50 − F<sub>U1L2</sub> sin 45° = 0 ⇒ F<sub>U1L2</sub> = +5.30 kN (T)</div>
+        <div class="eq">ΣF<sub>x</sub>: 8.84 cos 45° + 5.30 cos 45° + F<sub>U1U2</sub> = 0 ⇒ F<sub>U1U2</sub> = −10.00 kN (C)</div>
+      </div>
+      <div class="joint">
+        <span class="joint-name">Joint L2</span>
+        <div class="eq">ΣF<sub>y</sub>: 5.30 sin 45° + F<sub>L2U2</sub> − 2.5 = 0 ⇒ F<sub>L2U2</sub> = −1.25 kN (C)</div>
+        <div class="eq">ΣF<sub>x</sub>: −6.25 − 5.30 cos 45° + F<sub>L2L3</sub> = 0 ⇒ F<sub>L2L3</sub> = +10.00 kN (T)</div>
+      </div>
+      <div class="joint">
+        <span class="joint-name">Joint U2</span>
+        <div class="eq">ΣF<sub>y</sub>: 1.25 − F<sub>U2L3</sub> sin 45° = 0 ⇒ F<sub>U2L3</sub> = +1.77 kN (T)</div>
+        <div class="eq">ΣF<sub>x</sub>: 10.00 + 1.77 cos 45° + F<sub>U2U3</sub> = 0 ⇒ F<sub>U2U3</sub> = −11.25 kN (C)</div>
+      </div>
+      <div class="joint">
+        <span class="joint-name">Joint L3 (midspan)</span>
+        <p>
+          The two diagonals give 2(1.77 sin 45°) = 2.50 kN upward, which exactly cancels the 2.5 kN
+          load, so F<sub>L3U3</sub> = 0. L3-U3 is a zero-force member under symmetric load. It stays
+          in the design to brace the top chord and keep the truss rigid.
+        </p>
+      </div>
+    </div>
+
+    <p class="calc-label">Check by method of sections (cut through U2-U3, U2-L3, L2-L3; moments about L3 for the left piece)</p>
+    <div class="eq">6.25(6) − 2.5(4) − 2.5(2) + F<sub>U2U3</sub>(2) = 0 &nbsp;⇒&nbsp; F<sub>U2U3</sub> = −11.25 kN, matching the method of joints</div>
+    <figure class="fig narrow">
+      <img src="../../../assets/img/truss-bridge/fbd-section.png"
+           alt="Method of sections free-body diagram for the left piece of the truss"
+           onclick="openLightbox(this.src)">
+    </figure>
+
+    <div class="prose">
+      <p>
+        <em>Adding self-weight.</em> Member weights (352 N per truss) were lumped half to each end
+        joint, and the truss was re-solved. A matrix stiffness solver was used and checked against
+        the hand values above. Self-weight raises member forces by about 2 to 5%. The final forces
+        are below, with the right half mirroring the left.
+      </p>
+    </div>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <thead><tr><th>Member</th><th>Type</th><th>L (m)</th><th>F, live only (kN)</th><th>F, live + self-weight (kN)</th><th>T/C</th></tr></thead>
+        <tbody>
+          <tr><td>L0-L1, L5-L6</td><td>Bottom chord</td><td>2.000</td><td>6.25</td><td>6.40</td><td>T</td></tr>
+          <tr><td>L1-L2, L4-L5</td><td>Bottom chord</td><td>2.000</td><td>6.25</td><td>6.40</td><td>T</td></tr>
+          <tr><td>L2-L3, L3-L4</td><td>Bottom chord</td><td>2.000</td><td>10.00</td><td>10.24</td><td>T</td></tr>
+          <tr><td>U1-U2, U4-U5</td><td>Top chord</td><td>2.000</td><td>10.00</td><td>10.24</td><td>C</td></tr>
+          <tr><td>U2-U3, U3-U4</td><td>Top chord</td><td>2.000</td><td>11.25</td><td>11.52</td><td>C</td></tr>
+          <tr><td>L0-U1, L6-U5</td><td>End post</td><td>2.828</td><td>8.84</td><td>9.05</td><td>C</td></tr>
+          <tr><td>L1-U1, L5-U5</td><td>Vertical</td><td>2.000</td><td>2.50</td><td>2.52</td><td>T</td></tr>
+          <tr><td>L2-U2, L4-U4</td><td>Vertical</td><td>2.000</td><td>1.25</td><td>1.32</td><td>C</td></tr>
+          <tr><td>L3-U3</td><td>Vertical</td><td>2.000</td><td>0</td><td>0.03</td><td>C</td></tr>
+          <tr><td>U1-L2, L4-U5</td><td>Diagonal</td><td>2.828</td><td>5.30</td><td>5.43</td><td>T</td></tr>
+          <tr><td>U2-L3, L3-U4</td><td>Diagonal</td><td>2.828</td><td>1.77</td><td>1.81</td><td>T</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Material and cross-section selection, with stress analysis</h3>
+    <div class="prose">
+      <p>
+        6061-T6 aluminum was chosen, with a yield strength of 276 MPa, E = 68.3 to 69 GPa, and a
+        density of 2.70 g/cm<sup>3</sup> [8]. E = 69 GPa is used throughout, since the modulus is
+        69 GPa regardless of temper [9]. Alternatively, ASTM A500 Grade B square steel tube yields at
+        315 MPa (46 ksi), with E = 200 GPa and a density of 7.85 g/cm<sup>3</sup> [10]. However,
+        because most members are governed by buckling or minimum size rather than strength, an
+        aluminum tube can have almost 3 times the cross-sectional area of a steel tube of equal
+        mass, which greatly increases the moment of inertia. Sizing both materials with the same
+        geometry, aluminum uses 71.8 kg while steel uses 175.9 kg, as found in Part 04. Aluminum
+        also resists corrosion, which is especially important in Ithaca weather [4].
+      </p>
+      <p>
+        Choosing aluminum still has trade-offs: 6000-series aluminum cost about 4.5 times more per
+        pound than hot-dip galvanized steel in one 2020 industry study, though lower maintenance
+        offsets part of that over the bridge's life [4, 11]. Lastly, square hollow tubes have the
+        same moment of inertia about both axes, so there is no weak axis to buckle about. Hollow
+        tubes also place material far from the centroid, further maximizing the moment of inertia
+        for the area used.
+      </p>
+    </div>
+
+    <p class="calc-label">Sizing rules applied to every member</p>
+    <div class="eq">Tension: &nbsp; A ≥ (FoS · F) / σ<sub>y</sub> &nbsp;&nbsp;&nbsp;&nbsp; Compression: &nbsp; A ≥ (FoS · F) / σ<sub>y</sub> &nbsp; and &nbsp; π<sup>2</sup>EI / L<sup>2</sup> ≥ FoS · F</div>
+    <div class="prose">
+      <p>Practical limits were added on top of strength:</p>
+    </div>
+    <ul class="spec-list">
+      <li>Slenderness L/r ≤ 200 for compression and ≤ 300 for tension, the common practice from AISC [12, 13]. This is why the verticals went from 25 mm to 30 mm tube: 25×25×2.5 gave L/r = 216.</li>
+      <li>Wall thickness of at least 2.5 mm on compression members, to stay well away from local wall buckling.</li>
+      <li>One section per member group (all top chords alike, and so on), which keeps fabrication simple.</li>
+    </ul>
+
+    <p class="calc-label">Section properties (square tube, outside width b, wall t)</p>
+    <div class="eq">A = b<sup>2</sup> − (b − 2t)<sup>2</sup>, &nbsp;&nbsp;&nbsp; I = [b<sup>4</sup> − (b − 2t)<sup>4</sup>] / 12, &nbsp;&nbsp;&nbsp; r = √(I/A)</div>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <thead><tr><th>Group</th><th>Section (mm)</th><th>A (mm²)</th><th>I (mm⁴)</th><th>r (mm)</th><th>L/r</th><th>Max force (kN)</th><th>Stress (MPa)</th></tr></thead>
+        <tbody>
+          <tr><td>Top chord</td><td>50×50×2.5</td><td>475</td><td>179,115</td><td>19.4</td><td>103</td><td>−11.52</td><td>−24.2</td></tr>
+          <tr><td>End posts</td><td>60×60×2.5</td><td>575</td><td>317,448</td><td>23.5</td><td>120</td><td>−9.05</td><td>−15.7</td></tr>
+          <tr><td>Verticals</td><td>30×30×2.5</td><td>275</td><td>34,948</td><td>11.3</td><td>177</td><td>−1.32 / +2.52</td><td>−4.8 / +9.1</td></tr>
+          <tr><td>Bottom chord</td><td>25×25×1.6</td><td>149.8</td><td>13,731</td><td>9.6</td><td>209</td><td>+10.24</td><td>+68.4</td></tr>
+          <tr><td>Diagonals</td><td>25×25×1.6</td><td>149.8</td><td>13,731</td><td>9.6</td><td>295</td><td>+5.43</td><td>+36.2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <p>
+        Stress is σ = F/A. The highest stress, 68.4 MPa in the center bottom chord, is only a
+        quarter of yield. Because the tension members are already at the smallest practical tube,
+        stresses stay low everywhere.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 3. FACTOR OF SAFETY ============ -->
+  <section>
+    <span class="section-num">03</span><strong>Verifying the Required Factor of Safety</strong>
+    <div class="prose">
+      <p>
+        Every member meets FoS ≥ 2.0 with self-weight included. The governing member is the center
+        top chord (U2-U3) at FoS = 2.65 against buckling, and midspan deflection is 13.7 mm against
+        the 25 mm limit.
+      </p>
+    </div>
+
+    <h3>Factor of safety check</h3>
+    <div class="prose">
+      <p>
+        For each member, capacity is the yield load P<sub>y</sub> = σ<sub>y</sub>A, and for
+        compression members also the Euler load P<sub>cr</sub> = π<sup>2</sup>EI/L<sup>2</sup> for a
+        pin-ended column (K = 1). FoS = capacity / |F|.
+      </p>
+    </div>
+    <p class="calc-label">Worked example, top chord U2-U3 (50×50×2.5, L = 2.0 m)</p>
+    <div class="eq">P<sub>cr</sub> = π<sup>2</sup>(69×10<sup>9</sup>)(1.791×10<sup>−7</sup>) / (2.0)<sup>2</sup> = 30.49 kN, &nbsp;&nbsp;&nbsp; P<sub>y</sub> = (276×10<sup>6</sup>)(475×10<sup>−6</sup>) = 131.1 kN</div>
+    <div class="eq">FoS = min(30.49, 131.1) / 11.52 = 2.65 ≥ 2.0</div>
+    <div class="prose">
+      <p>
+        Euler's formula applies to slender columns. The transition slenderness for 6061-T6 is about
+        π√(2E/σ<sub>y</sub>) = 70, and all compression members here have L/r of 103 or more, so they
+        fall in the elastic buckling range where Euler is valid. Euler gives an upper bound for an
+        ideal column; real columns buckle below it because of imperfections, which is one reason a
+        factor of safety of 2 is required [14].
+      </p>
+    </div>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <thead><tr><th>Member</th><th>F (kN)</th><th>Governing mode</th><th>Capacity (kN)</th><th>FoS</th><th>≥ 2.0?</th></tr></thead>
+        <tbody>
+          <tr class="governs"><td>U2-U3, U3-U4</td><td>−11.52</td><td>Buckling</td><td>30.49</td><td>2.65</td><td>Yes</td></tr>
+          <tr><td>U1-U2, U4-U5</td><td>−10.24</td><td>Buckling</td><td>30.49</td><td>2.98</td><td>Yes</td></tr>
+          <tr><td>L0-U1, L6-U5</td><td>−9.05</td><td>Buckling</td><td>27.02</td><td>2.99</td><td>Yes</td></tr>
+          <tr><td>L2-L3, L3-L4</td><td>+10.24</td><td>Yield</td><td>41.33</td><td>4.04</td><td>Yes</td></tr>
+          <tr><td>L2-U2, L4-U4</td><td>−1.32</td><td>Buckling</td><td>5.95</td><td>4.52</td><td>Yes</td></tr>
+          <tr><td>L0-L1, L1-L2, L4-L5, L5-L6</td><td>+6.40</td><td>Yield</td><td>41.33</td><td>6.46</td><td>Yes</td></tr>
+          <tr><td>U1-L2, L4-U5</td><td>+5.43</td><td>Yield</td><td>41.33</td><td>7.62</td><td>Yes</td></tr>
+          <tr><td>U2-L3, L3-U4</td><td>+1.81</td><td>Yield</td><td>41.33</td><td>22.8</td><td>Yes</td></tr>
+          <tr><td>L1-U1, L5-U5</td><td>+2.52</td><td>Yield</td><td>75.90</td><td>30.2</td><td>Yes</td></tr>
+          <tr><td>L3-U3</td><td>−0.03</td><td>(zero-force)</td><td>5.95</td><td>very large</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Vertical deflection calculation (unit-load method)</h3>
+    <div class="prose">
+      <p>
+        The unit-load (virtual work) method finds the deflection at a point by applying an imaginary
+        1 kN load there, in the direction of the deflection you want. The real deflection then
+        follows from conservation of energy [15]. The procedure is [16]:
+      </p>
+    </div>
+    <ol class="spec-list">
+      <li>Solve the truss under the real loads to get each member force F.</li>
+      <li>Remove the real loads, apply a 1 kN downward virtual load at L3 (midspan), and solve again to get each virtual force f.</li>
+      <li>Sum the term F·f·L/(AE) over all members.</li>
+    </ol>
+    <div class="eq">1 · Δ<sub>L3</sub> = Σ<sub>i=1…21</sub> F<sub>i</sub> f<sub>i</sub> L<sub>i</sub> / (A<sub>i</sub> E)</div>
+    <figure class="fig">
+      <img src="../../../assets/img/truss-bridge/unit-load-system.png"
+           alt="Virtual unit-load system with a 1 kN load at L3 and the resulting member forces"
+           onclick="openLightbox(this.src)">
+      <figcaption>Virtual system: 1 kN at L3, with reactions of 0.5 kN at each support.</figcaption>
+    </figure>
+    <div class="prose">
+      <p>Members with f = 0 (L1-U1, L5-U5, L3-U3) contribute nothing.</p>
+    </div>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <thead><tr><th>Member</th><th>F (kN)</th><th>f (kN/kN)</th><th>L (m)</th><th>A (mm²)</th><th>F·f·L/AE (mm)</th></tr></thead>
+        <tbody>
+          <tr><td>L0-L1</td><td>+6.40</td><td>+0.500</td><td>2.000</td><td>149.8</td><td>0.619</td></tr>
+          <tr><td>L1-L2</td><td>+6.40</td><td>+0.500</td><td>2.000</td><td>149.8</td><td>0.619</td></tr>
+          <tr><td>L2-L3</td><td>+10.24</td><td>+1.000</td><td>2.000</td><td>149.8</td><td>1.982</td></tr>
+          <tr><td>L3-L4</td><td>+10.24</td><td>+1.000</td><td>2.000</td><td>149.8</td><td>1.982</td></tr>
+          <tr><td>L4-L5</td><td>+6.40</td><td>+0.500</td><td>2.000</td><td>149.8</td><td>0.619</td></tr>
+          <tr><td>L5-L6</td><td>+6.40</td><td>+0.500</td><td>2.000</td><td>149.8</td><td>0.619</td></tr>
+          <tr><td>U1-U2</td><td>−10.24</td><td>−1.000</td><td>2.000</td><td>475</td><td>0.625</td></tr>
+          <tr><td>U2-U3</td><td>−11.52</td><td>−1.500</td><td>2.000</td><td>475</td><td>1.054</td></tr>
+          <tr><td>U3-U4</td><td>−11.52</td><td>−1.500</td><td>2.000</td><td>475</td><td>1.054</td></tr>
+          <tr><td>U4-U5</td><td>−10.24</td><td>−1.000</td><td>2.000</td><td>475</td><td>0.625</td></tr>
+          <tr><td>L0-U1</td><td>−9.05</td><td>−0.707</td><td>2.828</td><td>575</td><td>0.456</td></tr>
+          <tr><td>L6-U5</td><td>−9.05</td><td>−0.707</td><td>2.828</td><td>575</td><td>0.456</td></tr>
+          <tr><td>L2-U2</td><td>−1.32</td><td>−0.500</td><td>2.000</td><td>275</td><td>0.069</td></tr>
+          <tr><td>L4-U4</td><td>−1.32</td><td>−0.500</td><td>2.000</td><td>275</td><td>0.069</td></tr>
+          <tr><td>U1-L2</td><td>+5.43</td><td>+0.707</td><td>2.828</td><td>149.8</td><td>1.051</td></tr>
+          <tr><td>U2-L3</td><td>+1.81</td><td>+0.707</td><td>2.828</td><td>149.8</td><td>0.350</td></tr>
+          <tr><td>L3-U4</td><td>+1.81</td><td>+0.707</td><td>2.828</td><td>149.8</td><td>0.350</td></tr>
+          <tr><td>L4-U5</td><td>+5.43</td><td>+0.707</td><td>2.828</td><td>149.8</td><td>1.051</td></tr>
+          <tr><td>L1-U1, L5-U5, L3-U3</td><td></td><td>0</td><td></td><td></td><td>0</td></tr>
+          <tr class="total"><td>Total</td><td></td><td></td><td></td><td></td><td>13.65 mm</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="calc-label">Worked term, L2-L3</p>
+    <div class="eq">(10,239 N)(1.0)(2.0 m) / [(149.8×10<sup>−6</sup> m<sup>2</sup>)(69×10<sup>9</sup> Pa)] = 1.98×10<sup>−3</sup> m = 1.98 mm</div>
+    <div class="eq">Δ<sub>L3</sub> = 13.65 mm ≤ 25 mm &nbsp;&nbsp;&nbsp; (live load only: 13.33 mm)</div>
+    <div class="prose">
+      <p>
+        The matrix stiffness solver gives the same midspan deflection (13.65 mm), which confirms the
+        hand sum. The bottom chord contributes 6.4 mm of the 13.65 mm (47%), because the thin
+        25×25×1.6 tubes stretch the most.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 4. WEIGHT ============ -->
+  <section>
+    <span class="section-num">04</span><strong>Minimizing Total Weight While Meeting All Requirements</strong>
+    <div class="prose">
+      <p>
+        The final design weighs 71.8 kg for both trusses. It was the lightest of the 10 compliant
+        options tested, tied with a 4-panel Pratt (71.7 kg), and is 59% lighter than the same truss
+        in steel.
+      </p>
+    </div>
+
+    <h3>Total structural mass calculation</h3>
+    <div class="prose"><p>Mass of each member = ρ × A × L, with ρ = 2700 kg/m<sup>3</sup>.</p></div>
+    <div class="eq">m<sub>top chord</sub> = 4 × (2700)(475×10<sup>−6</sup>)(2.000) = 10.26 kg</div>
+    <div class="table-scroll">
+      <table class="spec-table">
+        <thead><tr><th>Group</th><th>Section (mm)</th><th>Count</th><th>Length each (m)</th><th>Area (mm²)</th><th>Mass (kg)</th></tr></thead>
+        <tbody>
+          <tr><td>Top chord</td><td>50×50×2.5</td><td>4</td><td>2.000</td><td>475</td><td>10.26</td></tr>
+          <tr><td>End posts</td><td>60×60×2.5</td><td>2</td><td>2.828</td><td>575</td><td>8.78</td></tr>
+          <tr><td>Verticals</td><td>30×30×2.5</td><td>5</td><td>2.000</td><td>275</td><td>7.43</td></tr>
+          <tr><td>Bottom chord</td><td>25×25×1.6</td><td>6</td><td>2.000</td><td>149.8</td><td>4.85</td></tr>
+          <tr><td>Diagonals</td><td>25×25×1.6</td><td>4</td><td>2.828</td><td>149.8</td><td>4.58</td></tr>
+          <tr class="total"><td>One truss</td><td></td><td>21</td><td></td><td></td><td>35.90</td></tr>
+          <tr class="total"><td>Both trusses</td><td></td><td></td><td></td><td></td><td>71.79</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <p>
+        The self-weight of one truss is 35.90 × 9.81 = 352 N, which is 2.3% of the 15 kN live load
+        it carries. The compression members (top chord, end posts, verticals) make up 74% of the mass
+        even though they carry forces similar to the tension members, because buckling sets their
+        size.
+      </p>
+    </div>
+
+    <h3>Comparison of design iterations</h3>
+    <div class="prose">
+      <p>
+        Each option was sized with the same rules (FoS 2, L/r limits, 2.5 mm minimum wall in
+        compression, one section per member group) and then checked for mass and deflection.
+      </p>
+    </div>
+    <figure class="fig">
+      <img src="../../../assets/img/truss-bridge/design-iterations.png"
+           alt="Bar chart of total mass and midspan deflection for 11 truss design options"
+           onclick="openLightbox(this.src)">
+      <figcaption>All options are 6061-T6 aluminum unless noted.</figcaption>
+    </figure>
+    <div class="prose">
+      <p>
+        The Pratt design wins against Howe and Warren because only the Pratt puts its longer web
+        members in tension. Going from 2.0 m to 3.0 m cut deflection from 13.7 to 8.0 mm but added
+        23 kg, mostly from longer compression verticals, and since deflection already passes at
+        2.0 m, the extra stiffness isn't needed. Although panel count barely mattered, six panels
+        were chosen over four because 2 m floor-beam spacing gives a lighter, more practical deck.
+      </p>
+      <p>
+        The first pass (1.6 mm walls everywhere, Euler only) came out at 56.2 kg, but its compression
+        tubes were thin enough to buckle locally and its verticals had L/r above 200. Fixing both
+        added 15.6 kg, a necessary cost for a defensible design. Lastly, steel is 2.4 times heavier
+        (175.9 kg) for the same geometry, though it is much stiffer (5.5 mm deflection).
+      </p>
+    </div>
+
+    <h3>Final design drawing and engineering recommendations</h3>
+    <figure class="fig">
+      <img src="../../../assets/img/truss-bridge/final-design.png"
+           alt="Final Pratt truss design showing member forces, sections and dimensions"
+           onclick="openLightbox(this.src)">
+      <figcaption>Final design with member forces under 2.5 kN panel loads plus self-weight.</figcaption>
+    </figure>
+    <div class="prose">
+      <p>
+        <em>Final design:</em> Pratt truss, 6 panels at 2.000 m, height 2.000 m, 6061-T6 square
+        tube. Top chord 50×50×2.5, end posts 60×60×2.5, verticals 30×30×2.5, bottom chord and
+        diagonals 25×25×1.6. Mass 71.8 kg for two trusses, minimum FoS 2.65, midspan deflection
+        13.7 mm.
+      </p>
+      <p>
+        The first recommendation is to brace the top chord laterally. The buckling check assumed the
+        top chord is held at every panel point in both directions, but a planar truss gives no
+        out-of-plane support, so the two trusses need top lateral bracing or U-frames tied to the
+        floor beams. Otherwise, the top chord's buckling length grows and its FoS drops well below 2.
+        Next, the joints should be bolted rather than welded. Fusion welding sharply weakens 6061-T6
+        in the heat-affected zone, to roughly 62% of parent strength [17], and a low-temperature
+        aging treatment after welding does not restore T6 strength [18]. Bolted gusset plates keep
+        the members at full strength and match the pin-joint assumption better.
+      </p>
+      <p>
+        Connection mass should also be allowed for: gussets and bolts add mass on top of the 71.8 kg
+        of members, which was not calculated here. Checking against real code loads before building
+        is also important, since AASHTO's 90 psf pedestrian load is about 3.4 times the 1.25 kPa used
+        here, and a real design would also need deck weight, wind, and vibration checks [3, 19].
+        Lastly, local wall buckling should be checked: the compression tubes have flat
+        width-to-thickness ratios of 10 to 22, which should be confirmed against the Aluminum Design
+        Manual's limits.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ REFERENCES ============ -->
+  <section>
+    <strong>References</strong>
+    <ol class="references">
+      <li>SkyCiv Engineering, n.d., "What Is a Truss?," SkyCiv Documentation, accessed Nov. 29, 2026, <a href="https://skyciv.com/tutorials/what-is-a-truss/">https://skyciv.com/tutorials/what-is-a-truss/</a></li>
+      <li>Wikipedia, n.d., "Truss," accessed Nov. 29, 2026, <a href="https://en.wikipedia.org/wiki/Truss">https://en.wikipedia.org/wiki/Truss</a></li>
+      <li>Wisconsin Department of Transportation, 2020, "Chapter 37: Pedestrian Bridges," WisDOT Bridge Manual, accessed Nov. 29, 2026, <a href="https://wisconsindot.gov/dtsdManuals/strct/manuals/bridge/ch37.pdf">https://wisconsindot.gov/dtsdManuals/strct/manuals/bridge/ch37.pdf</a></li>
+      <li>de la Chevrotière, A., and Hartlieb, M., 2020, "Aluminum's Advantages for Bridges," Rock to Road, Dec. 29, accessed Nov. 29, 2026, <a href="https://www.rocktoroad.com/aluminums-advantages-for-bridges/">https://www.rocktoroad.com/aluminums-advantages-for-bridges/</a></li>
+      <li>Science Insights, n.d., "What Is a Pratt Truss and How Does It Work?," accessed Nov. 29, 2026, <a href="https://scienceinsights.org/what-is-a-pratt-truss-and-how-does-it-work/">https://scienceinsights.org/what-is-a-pratt-truss-and-how-does-it-work/</a></li>
+      <li>Designing Buildings Ltd., n.d., "Truss," Designing Buildings Wiki, accessed Nov. 29, 2026, <a href="https://www.designingbuildings.co.uk/wiki/Truss">https://www.designingbuildings.co.uk/wiki/Truss</a></li>
+      <li>Wikipedia, n.d., "Euler's Critical Load," accessed Nov. 29, 2026, <a href="https://en.wikipedia.org/wiki/Euler%27s_critical_load">https://en.wikipedia.org/wiki/Euler%27s_critical_load</a></li>
+      <li>Protolabs, 2026, "Aluminum 6061-T651/T6," CNC Material Data Sheet, accessed Nov. 29, 2026, <a href="https://www.protolabs.com/media/h54d0gnp/2026-026-cnc-material-data-sheet_aluminum-6061-t651_t6.pdf">https://www.protolabs.com/media/h54d0gnp/2026-026-cnc-material-data-sheet_aluminum-6061-t651_t6.pdf</a></li>
+      <li>MakeItFrom.com, n.d., "6061 Aluminum vs. 6061-T6 Aluminum," accessed Nov. 29, 2026, <a href="https://www.makeitfrom.com/compare/6061-AlMg1SiCu-3.3214-H20-A96061-Aluminum/6061-T6-Aluminum">https://www.makeitfrom.com/compare/6061-AlMg1SiCu-3.3214-H20-A96061-Aluminum/6061-T6-Aluminum</a></li>
+      <li>Alro Steel, n.d., "ASTM A500 Tubing," Alro Grade Information, accessed Nov. 29, 2026, <a href="https://myalro.com/gradeinfo/Metals_Gridpt.aspx?gp=0108">https://myalro.com/gradeinfo/Metals_Gridpt.aspx?gp=0108</a></li>
+      <li>MAADI Group, 2020, "Comparison of Steel and Aluminum in Footbridges," Study R1, June, accessed Nov. 29, 2026, <a href="https://maadigroup.com/wp-content/uploads/2025/11/MAADI_Group_Study_Comparison_Steel-Aluminum.pdf">https://maadigroup.com/wp-content/uploads/2025/11/MAADI_Group_Study_Comparison_Steel-Aluminum.pdf</a></li>
+      <li>Bentley Systems, n.d., "Axial Slenderness Limit," RAM Structural System Help, accessed Nov. 29, 2026, <a href="https://docs.bentley.com/LiveContent/web/RAM%20Structural%20System%20Help%20Complete-v5/en/GUID-902CA4C7-8B98-4430-899D-5DC91ACB8E1A.html">https://docs.bentley.com/LiveContent/web/RAM%20Structural%20System%20Help%20Complete-v5/en/GUID-902CA4C7-8B98-4430-899D-5DC91ACB8E1A.html</a></li>
+      <li>American Institute of Steel Construction, n.d., "4.1. AISC Specification Requirements," Steel Solutions Center Engineering FAQs, accessed Nov. 29, 2026, <a href="https://aisc.org/steel-solutions-center/engineering-faqs/4.1.-aisc-specification-requirements">https://aisc.org/steel-solutions-center/engineering-faqs/4.1.-aisc-specification-requirements</a></li>
+      <li>University of Washington, n.d., "Chapter 10: Column Buckling," ME 354 Course Notes, accessed Nov. 29, 2026, <a href="https://courses.washington.edu/me354a/chap10.pdf">https://courses.washington.edu/me354a/chap10.pdf</a></li>
+      <li>Udoeyo, F. F., 2020, <em>Structural Analysis</em>, North Broad Press, Philadelphia, PA, Chap. 8. <a href="https://doi.org/10.34944/577z-sh85">https://doi.org/10.34944/577z-sh85</a></li>
+      <li>Vukazich, S., n.d., "Method of Virtual Work for Trusses," Lecture Notes, San José State University, accessed Nov. 29, 2026, <a href="https://phones.sjsu.edu/people/steven.vukazich/docs/160.8.1%20VW%20for%20Trusses%20Joint%20loads.pdf">https://phones.sjsu.edu/people/steven.vukazich/docs/160.8.1%20VW%20for%20Trusses%20Joint%20loads.pdf</a></li>
+      <li>Industrial Monitor Direct, n.d., "6061-T6 Aluminum Weld Strength: Post-Weld Yield Values," accessed Nov. 29, 2026, <a href="https://industrialmonitordirect.com/blogs/knowledgebase/6061-t6-aluminum-weld-strength-post-weld-yield-values">https://industrialmonitordirect.com/blogs/knowledgebase/6061-t6-aluminum-weld-strength-post-weld-yield-values</a></li>
+      <li>Armao, F., 2020, "Aluminum Workshop: 6061-T6 Tensile Strength Restoration," The Fabricator, Feb. 12, accessed Nov. 29, 2026, <a href="https://www.thefabricator.com/thewelder/article/aluminumwelding/aluminum-workshop-6061-t6-tensile-strength-restoration">https://www.thefabricator.com/thewelder/article/aluminumwelding/aluminum-workshop-6061-t6-tensile-strength-restoration</a></li>
+      <li>Colorado Department of Transportation, 2024, "Section 31," Bridge Design Manual, accessed Nov. 29, 2026, <a href="https://www.codot.gov/programs/bridge/bridge-manuals/design_manual/bdm_section_31_2019_01.pdf">https://www.codot.gov/programs/bridge/bridge-manuals/design_manual/bdm_section_31_2019_01.pdf</a></li>
+    </ol>
+  </section>
+
+  <footer>
+    <p class="fine">&larr; <a href="../../../projects.html">Back to Projects</a></p>
+  </footer>
+</div>
+
+<script src="../../../js/main.js"></script>
+</body>
+</html>

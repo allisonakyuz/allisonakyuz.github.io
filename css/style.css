@@ -428,3 +428,111 @@ a:focus-visible, button:focus-visible{
 @media (prefers-reduced-motion: reduce){
   *{ transition: none !important; scroll-behavior:auto !important; }
 }
+
+/* ---------------------------------------------------------------
+   TECHNICAL PROJECT PAGES (truss bridge): reading column,
+   calculation blocks, spec tables, joint cards, figures
+   --------------------------------------------------------------- */
+.prose{ max-width: 78ch; margin-top: 16px; }
+.prose p{ margin: 0 0 1em; }
+
+section h3{
+  font-size: 1.2rem;
+  margin: 36px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.spec-list{ max-width: 78ch; padding-left: 1.3em; margin: 0 0 1em; }
+.spec-list li{ margin-bottom: .35em; }
+
+.calc-label{
+  font-style: italic;
+  font-size: .9rem;
+  color: var(--ink-soft);
+  margin: 22px 0 6px;
+}
+
+/* a display equation, set like a boxed line on a calc sheet */
+.eq{
+  background: var(--paper-card);
+  border-left: 3px solid var(--copper);
+  padding: 10px 16px;
+  margin: 8px 0 12px;
+  font-size: 1.02rem;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.eq sub, .eq sup, .spec-table sub, .spec-table sup{ font-size: .72em; }
+
+/* tables styled like a drawing's parts list */
+.table-scroll{ overflow-x: auto; margin: 16px 0 18px; }
+.spec-table{
+  border-collapse: collapse;
+  width: 100%;
+  background: var(--paper-card);
+  border: 2px solid var(--ink);
+  font-size: .92rem;
+}
+.spec-table th{
+  font-style: italic;
+  font-weight: normal;
+  text-align: left;
+  color: var(--ink-soft);
+  border-bottom: 2px solid var(--ink);
+  padding: 8px 12px;
+}
+.spec-table td{
+  padding: 7px 12px;
+  border-top: 1px solid var(--line);
+  border-right: 1px solid var(--line-faint);
+  white-space: nowrap;
+}
+.spec-table td:last-child{ border-right: none; }
+.spec-table tr.governs td{ color: var(--copper); font-weight: bold; }
+.spec-table tr.total td{ border-top: 2px solid var(--ink); font-weight: bold; }
+
+/* method-of-joints cards */
+.joint-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+  gap: 18px;
+  margin: 18px 0;
+}
+@media (max-width: 560px){ .joint-grid{ grid-template-columns: 1fr; } }
+.joint{
+  border: 1px solid var(--ink);
+  background: var(--paper-card);
+  padding: 12px 16px 6px;
+  min-width: 0;
+}
+.joint .joint-name{
+  display: block;
+  font-style: italic;
+  color: var(--copper);
+  margin-bottom: 4px;
+}
+.joint .eq{ background: transparent; padding: 6px 0 6px 12px; font-size: .95rem; }
+.joint p{ margin: 4px 0 10px; font-size: .95rem; }
+
+/* drawings and diagrams: white sheet with a hairline frame */
+.fig{
+  margin: 22px 0 26px;
+  border: 1px solid var(--ink);
+  background: var(--paper-card);
+}
+.fig img{ display: block; width: 100%; height: auto; cursor: zoom-in; }
+.fig.narrow{ max-width: 760px; }
+.fig figcaption{
+  font-size: .82rem;
+  font-style: italic;
+  color: var(--ink-soft);
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+}
+
+.references{ padding-left: 1.6em; margin-top: 16px; font-size: .88rem; color: var(--ink-soft); }
+.references li{ margin-bottom: .55em; padding-left: .3em; }
+.references a{ word-break: break-all; }
+
+section .title-block{ margin: 22px 0 8px; }
